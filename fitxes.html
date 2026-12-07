@@ -163,6 +163,10 @@ h1,h2,h3,h4,p{margin:0}
 .credits{padding:0 4px}
 .panels.two{grid-template-columns:repeat(2,1fr);max-width:none;align-items:start}
 @media (max-width:640px){.panels.two{grid-template-columns:1fr}}
+
+.solo header.page,.solo .credits{display:none}
+.solo main{padding-top:4px}
+.sheet[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -744,7 +748,9 @@ h1,h2,h3,h4,p{margin:0}
 </main>
 <script>
 // the copy inside the app is fitxes.html: give it a way back
-if(/fitxes\.html$/.test(location.pathname))document.getElementById("backapp").hidden=false;
+var solo=/[?&]solo/.test(location.search);
+if(solo){document.documentElement.classList.add("solo");var showOne=function(){var id=location.hash.slice(1);document.querySelectorAll(".sheet").forEach(function(x){x.hidden=x.id!==id});scrollTo(0,0)};showOne();addEventListener("hashchange",showOne)}
+else if(/fitxes\.html$/.test(location.pathname))document.getElementById("backapp").hidden=false;
 </script>
 </body>
 </html>
