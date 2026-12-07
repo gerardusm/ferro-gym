@@ -339,7 +339,8 @@ svg.chart{width:100%;height:auto;display:block}
 </div>
 <script>
 "use strict";
-const VERSION="2026-11-16.2";
+const VERSION="2026-12-07.1";
+const FITXES="leg_press goblet rdl lunge leg_ext leg_curl hip_thrust calf db_bench chest_machine incline_db pushup lat_pulldown seated_row db_row row_machine db_shoulder shoulder_machine lateral_raise face_pull biceps_curl triceps_push plank side_plank dead_bug crunch bike elliptical treadmill rower".split(" ");
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -904,7 +905,7 @@ const ACT={
   go:d=>go(d.to),closeSheet,
   info:d=>{const e=EX(d.ex);
     openSheet('<div class="row between" style="align-items:flex-start"><div class="grow"><div class="eyebrow">'+e.group+'</div><h2 class="h2" style="margin-top:4px;font-size:22px">'+esc(e.name)+'</h2></div><button class="xbtn" data-act="closeSheet" aria-label="Tanca"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'+
-      photos(e).replace('class="photos"','class="photos big"')+(e.cue?'<div><div class="eyebrow">Com es fa</div><p style="margin-top:6px">'+esc(e.cue)+"</p></div>":""));
+      photos(e).replace('class="photos"','class="photos big"')+(e.cue?'<div><div class="eyebrow">Com es fa</div><p style="margin-top:6px">'+esc(e.cue)+"</p></div>":"")+(FITXES.includes(e.id)?'<a class="btn block primary" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box;margin-top:4px" href="fitxes.html#'+esc(e.id)+'">Veure la fitxa completa</a>':""));
     $("#sheetBody").classList.add("tall")},
   start:d=>startSession(d.rid),
   resume:()=>{ui.session=true;render()},
