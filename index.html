@@ -350,6 +350,15 @@ iframe.fitxa{flex:1;width:calc(100% + 32px);margin:0 -16px;border:0;border-top:1
 #splash{background:#0B0C0F;color:#C6FF3D}
 #splash svg{fill:#C6FF3D}
 #splash b{font-family:"Unbounded",system-ui,sans-serif;font-weight:900;text-transform:lowercase}
+[data-skin="lila"] .card.fring{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px}
+.fring .grow{flex:1;min-width:0}
+.fring .ring{width:96px;height:96px;flex:none}
+.fring .rbg{fill:none;stroke:rgba(255,255,255,.25);stroke-width:10}
+.fring .rfg{fill:none;stroke:#fff;stroke-width:10;stroke-linecap:round}
+.fring .rnum{font:900 30px var(--display);fill:#fff}
+.fring .fnum{margin-top:6px;font:700 15px var(--mono)}
+.fring .fdesc{flex-basis:100%;margin:0}
+@keyframes vRing{from{stroke-dashoffset:var(--c)}}
 @keyframes vRise{from{opacity:0;transform:translateY(22px)}}
 @keyframes vGrow{from{transform:scaleY(0)}}
 @keyframes vPulse{0%{box-shadow:0 0 0 0 rgba(198,255,61,.6)}70%{box-shadow:0 0 0 16px rgba(198,255,61,0)}100%{box-shadow:0 0 0 0 rgba(198,255,61,0)}}
@@ -357,6 +366,7 @@ iframe.fitxa{flex:1;width:calc(100% + 32px);margin:0 -16px;border:0;border-top:1
   #view.enter>*{animation:vRise .5s cubic-bezier(.2,.8,.2,1) both}
   #view.enter>*:nth-child(2){animation-delay:.06s}#view.enter>*:nth-child(3){animation-delay:.12s}
   #view.enter>*:nth-child(4){animation-delay:.18s}#view.enter>*:nth-child(n+5){animation-delay:.24s}
+  #view.enter .fring .rfg{animation:vRing 1.2s cubic-bezier(.2,.8,.2,1) .15s both}
   #view.enter .bars .b i{transform-origin:bottom;animation:vGrow .8s cubic-bezier(.2,.8,.2,1) .2s both}
   [data-skin="lila"] .btn.primary[data-act="start"]{animation:vPulse 1.8s ease-out infinite}
 }
@@ -405,7 +415,7 @@ iframe.fitxa{flex:1;width:calc(100% + 32px);margin:0 -16px;border:0;border-top:1
 </div>
 <script>
 "use strict";
-const VERSION="2026-12-20.3";
+const VERSION="2026-12-20.4";
 const FITXES="leg_press goblet rdl lunge leg_ext leg_curl hip_thrust calf db_bench chest_machine incline_db pushup lat_pulldown seated_row db_row row_machine db_shoulder shoulder_machine lateral_raise face_pull biceps_curl triceps_push plank side_plank dead_bug crunch bike elliptical treadmill rower".split(" ");
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
@@ -833,7 +843,8 @@ function dotFor(date){
 function vAvui(){
   const td=today(),d=parse(td),wi=weekInfo(td),en=entry(td),p=todayPlan(),fx=S.config.flex;let h="";
   h+='<section><div class="eyebrow">'+WDL[dow(td)]+'</div><h1 class="big">'+d.getDate()+" "+deMes(d.getMonth())+"</h1></section>"+updBanner()+sbBanner();
-  if(S.config.program&&wi)h+='<section class="card feature"><div class="row between"><div><div class="eyebrow">Bloc '+wi.block+" · setmana "+wi.week+' de 12</div><div class="h2" style="margin-top:4px">'+wi.phase.name+'</div></div><div class="h2 num">'+wi.phase.sets+" × "+wi.phase.min+"–"+wi.phase.max+"</div></div>"+blockBar(wi)+'<p class="small muted">'+wi.phase.desc+"</p></section>";
+  if(S.config.program&&wi){const C=2*Math.PI*48,off=C*(1-wi.week/12);
+    h+='<section class="card feature fring"><svg class="ring" viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="48" class="rbg"/><circle cx="55" cy="55" r="48" class="rfg" style="--c:'+C.toFixed(1)+';--o:'+off.toFixed(1)+'" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 55 55)"/><text x="55" y="62" text-anchor="middle" class="rnum">'+wi.week+'</text></svg><div class="grow"><div class="eyebrow">Fase '+esc(wi.phase.name.toLowerCase())+" · bloc "+wi.block+'</div><div class="h2" style="margin-top:2px">Setmana '+wi.week+'</div><div class="small">de 12 · '+weekDone(td)+" de "+perWeek()+' sessions</div><div class="fnum">'+wi.phase.sets+" × "+wi.phase.min+"–"+wi.phase.max+'</div></div><p class="small muted fdesc">'+wi.phase.desc+"</p></section>"}
   if(S.active)h+='<section class="card '+pl(S.active.rid)+'"><div class="row"><span class="plate lg">'+esc(S.active.tag)+'</span><div class="grow"><div class="eyebrow">Sessió en curs</div><div class="h2">'+esc(S.active.name)+'</div></div></div><button class="btn primary block" data-act="resume">Continua la sessió</button></section>';
   else if(en)h+='<section class="card '+pl(en.rid)+'"><div class="row"><span class="plate lg">'+esc(en.tag||"")+'</span><div class="grow"><div class="eyebrow" style="color:var(--good)">Feta avui · '+en.dur+' min</div><div class="h2">'+esc(en.name)+"</div></div></div>"+logList(en)+'<button class="btn block" data-act="pickRoutine">Fes una altra sessió</button></section>';
   else if(p)h+='<section class="card '+pl(p.id)+'"><div class="row"><span class="plate lg">'+esc(p.tag)+'</span><div class="grow"><div class="eyebrow">'+(fx?"Et toca · queden "+(perWeek()-weekDone(td))+" aquesta setmana":"Avui toca")+" · uns "+estMin(p,td)+' min</div><div class="h2">'+esc(p.name)+"</div></div></div>"+exList(p,td)+'<button class="btn primary block" data-act="start" data-rid="'+esc(p.id)+'">Comença la sessió</button></section>';
