@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Ferro">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* Layout: one phone-width column, fixed tab bar. Type does the shouting (stamped, condensed
    numerals like the lettering on a weight plate); colour is reserved for the plates themselves:
@@ -297,6 +297,70 @@ iframe.fitxa{flex:1;width:calc(100% + 32px);margin:0 -16px;border:0;border-top:1
 [data-skin="lila"] .switch input{accent-color:var(--accent)}
 [data-skin="lila"] :focus-visible{outline-color:var(--accent)}
 @media (max-width:360px){[data-skin="lila"] .big{font-size:27px}[data-skin="lila"] .tile b{font-size:21px}}
+/* ---------- Voltatge (2026-12-20): near-black ground, electric lime for action, ember for records,
+   ultra violet for program phases. Unbounded for titles, Manrope for text, JetBrains Mono for numbers. ---------- */
+:root[data-skin="lila"]{
+  --bg:#F2F2EC; --bgfx:#F2F2EC; --surface:#ffffff; --ink:#0B0C0F; --muted:#5A5D66; --line:#E2E2DA;
+  --accent:#C6FF3D; --on-accent:#0B0C0F; --accent-ink:#3F6B00; --ember:#FF5A36; --ultra:#6A4DF5;
+  --p-blue:#3F6B00; --good:#1E8F52; --warn:#B4530A; --danger:#D6336C; --shadow:0 6px 20px rgba(20,20,10,.08);
+  --display:"Unbounded",system-ui,-apple-system,"Segoe UI",sans-serif; --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --lg1:#C6FF3D; --lg2:#C6FF3D; --logo-fg:#0B0C0F; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root[data-skin="lila"]:not([data-theme="light"]){
+    --bg:#0B0C0F; --bgfx:#0B0C0F; --surface:#17191F; --ink:#F4F4EF; --muted:#A3A6AE; --line:#2A2D35;
+    --accent:#C6FF3D; --on-accent:#0B0C0F; --accent-ink:#C6FF3D; --p-blue:#C6FF3D;
+    --good:#3FCA95; --warn:#F0954A; --danger:#FF6B9A; --shadow:0 8px 24px rgba(0,0,0,.4); color-scheme:dark;
+  }
+}
+:root[data-skin="lila"][data-theme="dark"]{
+  --bg:#0B0C0F; --bgfx:#0B0C0F; --surface:#17191F; --ink:#F4F4EF; --muted:#A3A6AE; --line:#2A2D35;
+  --accent:#C6FF3D; --on-accent:#0B0C0F; --accent-ink:#C6FF3D; --p-blue:#C6FF3D;
+  --good:#3FCA95; --warn:#F0954A; --danger:#FF6B9A; --shadow:0 8px 24px rgba(0,0,0,.4); color-scheme:dark;
+}
+[data-skin="lila"] .pl0{--pc:#C6FF3D;--pt:#0B0C0F}[data-skin="lila"] .pl1{--pc:#6A4DF5;--pt:#fff}
+[data-skin="lila"] .pl2{--pc:#FF5A36;--pt:#0B0C0F}[data-skin="lila"] .pl3{--pc:#3DD9FF;--pt:#0B0C0F}
+[data-skin="lila"] .logo{filter:none}
+[data-skin="lila"] .brand{font:900 19px/1 var(--display);letter-spacing:-.01em;text-transform:lowercase}
+[data-skin="lila"] .big{font:900 26px/1.1 var(--display);letter-spacing:-.02em}
+[data-skin="lila"] .h2{font:700 17px/1.25 var(--display);letter-spacing:-.01em}
+[data-skin="lila"] .ex h3{font:700 16px/1.25 var(--display);letter-spacing:-.01em}
+[data-skin="lila"] .plate{font:900 15px/1 var(--display)}
+[data-skin="lila"] .plate.lg{font-size:20px}
+[data-skin="lila"] .wd strong,[data-skin="lila"] .dot{font-family:var(--display)}
+[data-skin="lila"] .clock{font:700 26px/1 var(--mono);letter-spacing:0}
+[data-skin="lila"] .fld input{font:700 18px/1 var(--mono)}
+[data-skin="lila"] .tile b{font:700 24px/1.15 var(--mono);letter-spacing:0}
+[data-skin="lila"] .btn.primary{font:900 15px var(--display);letter-spacing:0;background:var(--accent);color:var(--on-accent);border-color:var(--accent);box-shadow:none}
+[data-skin="lila"] .feature{background:var(--ultra);color:#fff;box-shadow:none}
+[data-skin="lila"] .feature .seg.now{box-shadow:0 0 0 2px var(--ultra),0 0 0 4px #fff}
+[data-skin="lila"] .wd.today{background:var(--accent);color:var(--on-accent)}
+[data-skin="lila"] .wd.today small{color:var(--on-accent)}
+[data-skin="lila"] .wd.today .dot.plan{color:var(--on-accent);border-color:var(--on-accent)}
+[data-skin="lila"] .wd.today .dot.done{box-shadow:0 0 0 2px var(--on-accent)}
+[data-skin="lila"] .rest{background:var(--ink);color:var(--bg)}
+[data-skin="lila"] .rest button{border-color:color-mix(in srgb,var(--bg) 40%,transparent)}
+[data-skin="lila"] .rest .bar{background:color-mix(in srgb,var(--bg) 25%,transparent)}
+[data-skin="lila"] .rest .bar i{background:var(--ember)}
+[data-skin="lila"] .tabs{box-shadow:0 10px 30px rgba(0,0,0,.22)}
+[data-skin="lila"] .tabs button[aria-current="page"]{color:var(--accent-ink)}
+[data-skin="lila"] :focus-visible{outline-color:var(--accent-ink)}
+[data-skin="lila"] .switch input{accent-color:var(--accent-ink)}
+#splash{background:#0B0C0F;color:#C6FF3D}
+#splash svg{fill:#C6FF3D}
+#splash b{font-family:"Unbounded",system-ui,sans-serif;font-weight:900;text-transform:lowercase}
+@keyframes vRise{from{opacity:0;transform:translateY(22px)}}
+@keyframes vGrow{from{transform:scaleY(0)}}
+@keyframes vPulse{0%{box-shadow:0 0 0 0 rgba(198,255,61,.6)}70%{box-shadow:0 0 0 16px rgba(198,255,61,0)}100%{box-shadow:0 0 0 0 rgba(198,255,61,0)}}
+@media (prefers-reduced-motion:no-preference){
+  #view.enter>*{animation:vRise .5s cubic-bezier(.2,.8,.2,1) both}
+  #view.enter>*:nth-child(2){animation-delay:.06s}#view.enter>*:nth-child(3){animation-delay:.12s}
+  #view.enter>*:nth-child(4){animation-delay:.18s}#view.enter>*:nth-child(n+5){animation-delay:.24s}
+  #view.enter .bars .b i{transform-origin:bottom;animation:vGrow .8s cubic-bezier(.2,.8,.2,1) .2s both}
+  [data-skin="lila"] .btn.primary[data-act="start"]{animation:vPulse 1.8s ease-out infinite}
+}
+@media (max-width:360px){[data-skin="lila"] .big{font-size:22px}[data-skin="lila"] .tile b{font-size:20px}}
 
 /* launch animation: the dumbbell pops in, does two reps, the name rises, then the screen fades to the app */
 #splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:linear-gradient(160deg,#ab57ff,#6f24e8);color:#fff;animation:splashOut .4s ease 1.75s forwards}
@@ -341,7 +405,7 @@ iframe.fitxa{flex:1;width:calc(100% + 32px);margin:0 -16px;border:0;border-top:1
 </div>
 <script>
 "use strict";
-const VERSION="2026-12-20.1";
+const VERSION="2026-12-20.2";
 const FITXES="leg_press goblet rdl lunge leg_ext leg_curl hip_thrust calf db_bench chest_machine incline_db pushup lat_pulldown seated_row db_row row_machine db_shoulder shoulder_machine lateral_raise face_pull biceps_curl triceps_push plank side_plank dead_bug crunch bike elliptical treadmill rower".split(" ");
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
@@ -721,7 +785,7 @@ function mkItem(ex,base,date){const t=target(base,date),sg=suggest(ex,t);
 function startSession(rid){
   const r=S.routines.find(x=>x.id===rid);if(!r)return;const d=today();
   S.active={date:d,rid:r.id,name:r.name,tag:r.tag,started:Date.now(),items:r.items.map(it=>mkItem(it.ex,it,d))};
-  ui.session=true;closeSheet();saveCfg();render();$("#view").scrollTop=0;
+  ui.session=true;closeSheet();saveCfg();render();enter();$("#view").scrollTop=0;
 }
 let rest={end:0,total:0,timer:null},audio=null;
 function beep(){if(!S.config.sound||!audio)return;try{[0,.25,.5].forEach(o=>{const os=audio.createOscillator(),g=audio.createGain();os.frequency.value=880;os.connect(g);g.connect(audio.destination);
@@ -890,7 +954,8 @@ function render(){
 function openSheet(html){$("#sheetBody").className="sheet-card";$("#sheetBody").innerHTML=html;$("#sheet").hidden=false}
 function closeSheet(){$("#sheet").hidden=true;$("#sheetBody").innerHTML="";$("#sheetBody").className="sheet-card"}
 let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600)}
-function go(tab){ui.tab=tab;ui.session=false;try{if(location.hash!=="#"+tab)location.hash=tab}catch(e){}render();$("#view").scrollTop=0}
+function go(tab){ui.tab=tab;ui.session=false;try{if(location.hash!=="#"+tab)location.hash=tab}catch(e){}render();enter();$("#view").scrollTop=0}
+let enterT;function enter(){const v=$("#view");v.classList.remove("enter");void v.offsetWidth;v.classList.add("enter");clearTimeout(enterT);enterT=setTimeout(()=>v.classList.remove("enter"),1100)}
 function exPicker(mode,i){
   const used=mode==="swap"?S.active.items.map(x=>x.ex):S.routines[ui.rsel].items.map(x=>x.ex),grp=mode==="swap"?EX(S.active.items[i].ex).group:null;
   const all=LIB.concat(S.customEx).filter(e=>!used.includes(e.id)&&(!grp||e.group===grp));let h='<h2 class="h2">'+(mode==="swap"?"Canvia per un altre de "+grp.toLowerCase():"Afegeix un exercici")+"</h2><div>";
@@ -913,7 +978,7 @@ const ACT={
     openSheet('<div class="row between"><div class="grow"><div class="eyebrow">Fitxa</div><h2 class="h2" style="margin-top:4px;font-size:20px">'+esc(e.name)+'</h2></div><button class="xbtn" data-act="closeSheet" aria-label="Tanca"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><iframe class="fitxa" title="Fitxa de '+esc(e.name)+'" src="fitxes.html?solo=1#'+esc(e.id)+'"></iframe>');
     $("#sheetBody").classList.add("tall","fitxa")},
   start:d=>startSession(d.rid),
-  resume:()=>{ui.session=true;render()},
+  resume:()=>{ui.session=true;render();enter()},
   minimize:()=>{ui.session=false;render();toast("La sessió continua oberta. La trobaràs a Avui.")},
   pickRoutine:()=>openSheet('<h2 class="h2">Quina sessió vols fer?</h2><div>'+S.routines.map(r=>'<button class="pick '+pl(r.id)+'" data-act="start" data-rid="'+esc(r.id)+'"><span class="plate">'+esc(r.tag)+'</span><span class="grow"><b>'+esc(r.name)+'</b><br><span class="small muted">'+r.items.length+" exercicis · uns "+estMin(r,today())+" min</span></span></button>").join("")+'</div><button class="btn block" data-act="closeSheet">Tanca</button>'),
   check:d=>{const it=S.active.items[+d.i],s=it.sets[+d.j],e=EX(it.ex);
@@ -1055,7 +1120,7 @@ document.addEventListener("visibilitychange",()=>{const hid=document.visibilityS
   if(hid&&store.dirty.size){clearTimeout(store.timer);flush()}
   if(gh.token&&((hid&&gh.dirty)||(!hid&&Date.now()-gh.last>60000))){clearTimeout(gh.timer);ghSync()}
   if(sb.ses&&((hid&&sb.dirty)||(!hid&&Date.now()-sb.last>60000))){clearTimeout(sb.timer);sbSync()}});
-setTimeout(()=>{const sp=document.getElementById("splash");if(sp)sp.remove()},2400);
+setTimeout(()=>{const sp=document.getElementById("splash");if(sp)sp.remove()},2400);setTimeout(enter,1750);
 render();initCloud();if(gh.token)ghSync();if(sb.ses)sbSync();setTimeout(()=>checkUpdate(false),1500);
 </script>
 </body>
