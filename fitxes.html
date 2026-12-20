@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fitxes d'exercicis de Ferro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>/* Layout: one A4-like sheet per exercise; drawings across the top, method beside anatomy, tips beside errors. */
 :root{
   --bg:#f4f0fd; --surface:#ffffff; --ink:#1d1830; --muted:#6c6585; --line:#e7e0f6;
@@ -167,6 +167,38 @@ h1,h2,h3,h4,p{margin:0}
 .solo header.page,.solo .credits{display:none}
 .solo main{padding-top:4px}
 .sheet[hidden]{display:none}
+
+/* ---------- Voltatge (2026-12-20): same look as the app. ---------- */
+:root{
+  --bg:#F2F2EC; --surface:#ffffff; --ink:#0B0C0F; --muted:#5A5D66; --line:#E2E2DA;
+  --accent:#3F6B00; --lime:#C6FF3D; --ultra:#6A4DF5; --ember:#FF5A36;
+  --fig:#2A2D35; --figfar:#8A8D96; --panel:#F2F2EC; --eq2:#B5B8BF; --eq3:#D6D8DC; --figghost:#C9CBD0; --bodyc:#ECECE6; --bodyline:#D6D6CE;
+  --m3:#FF5A36; --m2:#FFA58F; --m1:#FFD6CB; --m0:#E2E2DA; --ok:#1E8F52; --ko:#D6336C;
+  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif; --display:"Unbounded",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B0C0F; --surface:#17191F; --ink:#F4F4EF; --muted:#A3A6AE; --line:#2A2D35; --accent:#C6FF3D;
+  --fig:#E4E5E0; --figfar:#8A8D96; --panel:#0B0C0F; --eq2:#4A4E58; --eq3:#33363E; --figghost:#3E414A; --bodyc:#22252C; --bodyline:#33363E;
+  --m3:#FF5A36; --m2:#FFA58F; --m1:#5A2A1F; --m0:#33363E; --ok:#3FCA95; --ko:#FF6B9A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B0C0F; --surface:#17191F; --ink:#F4F4EF; --muted:#A3A6AE; --line:#2A2D35; --accent:#C6FF3D;
+  --fig:#E4E5E0; --figfar:#8A8D96; --panel:#0B0C0F; --eq2:#4A4E58; --eq3:#33363E; --figghost:#3E414A; --bodyc:#22252C; --bodyline:#33363E;
+  --m3:#FF5A36; --m2:#FFA58F; --m1:#5A2A1F; --m0:#33363E; --ok:#3FCA95; --ko:#FF6B9A; color-scheme:dark}
+.sheet{border:0}
+.brand{font:900 18px var(--display);letter-spacing:-.01em;text-transform:lowercase}
+.logo{background:var(--lime)}
+.page h1{font:900 28px/1.1 var(--display);letter-spacing:-.02em}
+.num{background:var(--lime);color:#0B0C0F}
+.num span{font:700 30px/1 var(--mono);letter-spacing:0}
+.ttl h2{font:900 24px/1.15 var(--display);letter-spacing:-.02em}
+.box h3{font:700 15px var(--display);letter-spacing:0}
+.panel figcaption b{background:var(--lime);color:#0B0C0F;font-family:var(--mono)}
+.tempo dd{font-family:var(--mono)}
+.pilltxt{fill:#0B0C0F}
+.pdot{fill:var(--lime);stroke:#0B0C0F}
+@keyframes vRise{from{opacity:0;transform:translateY(18px)}}
+@media (prefers-reduced-motion:no-preference){.sheet:not([hidden])>*{animation:vRise .5s cubic-bezier(.2,.8,.2,1) both}.sheet>*:nth-child(2){animation-delay:.06s}.sheet>*:nth-child(3){animation-delay:.12s}.sheet>*:nth-child(n+4){animation-delay:.18s}}
 </style>
 </head>
 <body>
@@ -749,6 +781,7 @@ h1,h2,h3,h4,p{margin:0}
 <script>
 // the copy inside the app is fitxes.html: give it a way back
 var solo=/[?&]solo/.test(location.search);
+try{var pt=parent!==window&&parent.document.documentElement.getAttribute("data-theme");if(pt)document.documentElement.setAttribute("data-theme",pt)}catch(e){}
 if(solo){document.documentElement.classList.add("solo");var showOne=function(){var id=location.hash.slice(1);document.querySelectorAll(".sheet").forEach(function(x){x.hidden=x.id!==id});scrollTo(0,0)};showOne();addEventListener("hashchange",showOne)}
 else if(/fitxes\.html$/.test(location.pathname))document.getElementById("backapp").hidden=false;
 </script>
